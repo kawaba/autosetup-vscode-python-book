@@ -1,2 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# cmd.exe は LF 改行の Shift_JIS バッチを誤解析するため、取り出し時は必ず CRLF にする
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
