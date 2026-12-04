@@ -28,9 +28,41 @@ function Write-Both {
 # 外部プログラム（python.exe / code.cmd 等）の実行ラッパー
 #   - 標準出力・標準エラーをすべてログへ
 #   - 終了コードが 0 以外なら「失敗」として画面に赤字表示＋一覧に記録
+#   - -Retry を指定すると、失敗したときに間をあけてその回数まで実行し直す
+#     （Marketplace の一時的なエラー Server returned 503 などへの対策）
 function Invoke-Logged {
     param(
         [string]$Label,
+        [string]$FilePath,
+        [string[]]$ArgList = @(),
+        [int]$Retry = 1,
+        [int]$WaitSeconds = 10
+    )
+
+    for ($attempt = 1; $attempt -le $Retry; $attempt++) {
+        $code = Invoke-LoggedOnce $FilePath $ArgList
+        if ($code -eq 0) { break }
+        if ($attempt -lt $Retry) {
+            Write-Host "    再試行します ($attempt/$Retry 回目が失敗、${WaitSeconds} 秒後)" -ForegroundColor Yellow
+            Write-Log "再試行: $Label ($attempt/$Retry 回目が失敗、終了コード $code)" "WARN"
+            Start-Sleep -Seconds $WaitSeconds
+        }
+    }
+
+    if ($code -ne 0) {
+        Write-Host "  × 失敗: $Label (終了コード $code)" -ForegroundColor Red
+        Write-Host "    → 詳細は setup-log.txt を確認してください" -ForegroundColor Yellow
+        Write-Log "失敗: $Label (終了コード $code)" "ERROR"
+        [void]$script:ErrorList.Add("$Label (終了コード $code)")
+    } else {
+        Write-Log "成功: $Label" "OK"
+    }
+    return $code
+}
+
+# 1回だけ実行して出力をログに書き、終了コードを返す
+function Invoke-LoggedOnce {
+    param(
         [string]$FilePath,
         [string[]]$ArgList = @()
     )
@@ -54,15 +86,6 @@ function Invoke-Logged {
     foreach ($line in $output) {
         $text = if ($line -is [System.Management.Automation.ErrorRecord]) { $line.ToString() } else { [string]$line }
         if ($text.Trim() -ne "") { Write-Log ("    " + $text) }
-    }
-
-    if ($code -ne 0) {
-        Write-Host "  × 失敗: $Label (終了コード $code)" -ForegroundColor Red
-        Write-Host "    → 詳細は setup-log.txt を確認してください" -ForegroundColor Yellow
-        Write-Log "失敗: $Label (終了コード $code)" "ERROR"
-        [void]$script:ErrorList.Add("$Label (終了コード $code)")
-    } else {
-        Write-Log "成功: $Label" "OK"
     }
     return $code
 }
@@ -427,7 +450,7 @@ if (Test-Path $extFile) {
     
     foreach ($ext in $extensions) {
         Write-Host "  [$count/$total] インストール中: $ext"
-        Invoke-Logged "拡張機能 $ext" ".\vscode\bin\code.cmd" @("--install-extension", $ext, "--force") | Out-Null
+        Invoke-Logged "拡張機能 $ext" ".\vscode\bin\code.cmd" @("--install-extension", $ext, "--force") -Retry 3 | Out-Null
         $count++
     }
     
