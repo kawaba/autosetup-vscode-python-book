@@ -228,6 +228,12 @@ Get-ExecutionPolicy -List
 | Markdown All in One | Markdown編集支援（プレビュー・ショートカット等） |
 | Markdown Table Editor | Markdownテーブルの視覚的編集 |
 
+#### SPD
+
+| 拡張機能名 | 説明 |
+|---|---|
+| SPD Editor | SPD（構造化プログラム設計図）を方眼の画面で描いて編集する（.spdファイル） |
+
 #### その他
 
 | 拡張機能名 | 説明 |
@@ -418,6 +424,7 @@ ms-toolsai.vscode-jupyter-slideshow
 ms-vscode.remote-repositories
 yzhang.markdown-all-in-one
 octop162.markdown-table-editor
+kawaba.spd-editor
 ``` 
 
 この内容を変更すればセットアップする拡張機能を変更できます。
