@@ -31,10 +31,10 @@
 ```
 ./portable-python-vscode
   ├─config
-  │    ├─xtensions.txt 　　VScode拡張機能のリスト
+  │    ├─cleanExtentions.txt 　　VScode拡張機能のリスト
   │    └─settings.json	　ダミー用
   ├─workspace
-  │    ├─.github 　Copolot がコードを生成する時に参照するガイドラインのファイルがある
+  │    ├─.github 　Copilot がコードを生成する時に参照するガイドラインのファイルがある
   │    ├─.vscode
   │    │      ├─locale.json	　　　日本語モードの指定
   │    │      ├─settings.json		VS Code の設定
@@ -58,7 +58,7 @@
   ├─python
   ├─vscode
   ├─workspace
-  │    ├─.github Copolot がコードを生成する時に参照するガイドラインのファイルがある
+  │    ├─.github Copilot がコードを生成する時に参照するガイドラインのファイルがある
   │    └─sample
   │          ├─sample.ipynb　サンプルのJupyter Notebookファイル
   │          └─sample.py	　　サンプルのPythonソースコード
@@ -402,9 +402,9 @@ Get-ExecutionPolicy -List
 
 
  #### VScodeの拡張機能
-　VScode本体は毎月バージョンアップされるので、スクリプトでは最新安定版をダウンロードする設定にしています。変更するのは拡張機能です。config/cleanExtensions.txtに、セットアップする拡張機能のリストがあります。内容は次の通りです。
+　VScode本体は毎月バージョンアップされるので、スクリプトでは最新安定版をダウンロードする設定にしています。変更するのは拡張機能です。config/cleanExtentions.txtに、セットアップする拡張機能のリストがあります。内容は次の通りです。
 
-config/cleanExtensions.txt
+config/cleanExtentions.txt
 ```
 esbenp.prettier-vscode
 github.codespaces
@@ -434,7 +434,7 @@ kawaba.spd-editor
 .\vscode\bin\code.cmd --list-extensions
 ```
 
-これで名前を調べて、cleanExtention.txtに追加するなどしてください。
+これで名前を調べて、cleanExtentions.txtに追加するなどしてください。
 
 ## Pythonライブラリの編集
  
