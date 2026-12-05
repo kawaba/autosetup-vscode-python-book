@@ -7,7 +7,7 @@
   "workbench.startupEditor": "none",
   "workbench.editor.empty.hint": "hidden",
   "workbench.secondarySideBar.defaultVisibility": "visible",
-  "editor.fontFamily": "PlemolJP HS",
+  "editor.fontFamily": "'PlemolJP HS', Consolas, 'MS Gothic', monospace",
   "editor.fontSize": 14,
 
   // エディタ
