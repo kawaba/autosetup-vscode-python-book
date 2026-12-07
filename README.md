@@ -4,7 +4,7 @@
 
 - 無償・MIT ライセンス
 - 対応言語：Python
-- 対応 OS：Windows（64 ビット）。Mac 版は [autosetup-vscode-python-book-mac](https://github.com/kawaba/autosetup-vscode-python-book-mac) を見てください。
+- 対応 OS：Windows（64 ビット）。Mac 版は [SPD Starter Kit for Visual Studio Code（Python・Mac 版）](https://github.com/kawaba/autosetup-vscode-python-book-mac) を見てください。
 
 IDE（VS Code）と Python に加えて、SPD を書くための **SPD エディタ** と、SPD からソースコードを生成するための **コード生成ルール** を一度にセットアップします。学生の PC に配れば、全員が同じ環境で「SPD を書く → AI にコードを生成させる → 実行する」まで進められます。
 
@@ -551,6 +551,7 @@ Write-Host "  [2/17] ユーティリティをインストール中..."
 | [SPD エディタ](https://github.com/kawaba/spd-editor) | SPD を作成するエディタ（HTML/JavaScript 製） |
 | [SPD Editor for VS Code](https://github.com/kawaba/vscode-spd-extension) | SPD エディタの VS Code 用拡張機能（このキットでインストールされます） |
 | [SPD Editor for Eclipse](https://github.com/kawaba/eclipse-spd-plugin) | SPD エディタの Eclipse 用プラグイン |
+| [SPD Starter Kit for Visual Studio Code（Python・Mac 版）](https://github.com/kawaba/autosetup-vscode-python-book-mac) | このキットの Mac 版 |
 | [SPD Starter Kit for Visual Studio Code（C）](https://github.com/kawaba/portable-c-vscode) | C 用の姉妹版 |
 | [SPD Starter Kit for Eclipse](https://github.com/kawaba/auto-setup-eclipse) | Java SE・Spring Boot 用の姉妹版 |
 
