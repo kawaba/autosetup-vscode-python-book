@@ -96,6 +96,8 @@ SPD（構造化プログラム設計図）は、処理の流れを木の形で�
   │    │      ├─settings.json		VS Code の設定
   │    │      ├─extensions.json 　推奨する拡張機能（ただし、未使用）
   │    │      └─launch.json 　　　デバック実行の設定
+  │    ├─SPD
+  │    │      └─サンプル.spd　サンプルのSPD（電卓プログラム）
   │    └─sample
   │          ├─sample.ipynb　サンプルのJupyter Notebookファイル
   │          └─sample.py	　　サンプルのPythonソースコード
@@ -114,6 +116,8 @@ SPD（構造化プログラム設計図）は、処理の流れを木の形で�
   ├─vscode
   ├─workspace
   │    ├─.github SPD からコードを生成するためのルールとスキル
+  │    ├─SPD
+  │    │      └─サンプル.spd　サンプルのSPD（電卓プログラム）
   │    └─sample
   │          ├─sample.ipynb　サンプルのJupyter Notebookファイル
   │          └─sample.py	　　サンプルのPythonソースコード
@@ -357,6 +361,10 @@ Python ライブラリは多くの分野を網羅しています。
 ### (4) SPD を書く
 
 拡張子が `.spd` のファイルを作って開くと、SPD エディタで SPD を作成・編集できます。操作方法は「[SPD エディタの基本的な操作方法](https://k-webs.jp/spd/documents/howto-spdeditor.html)」を見てください。
+
+#### サンプルの SPD
+
+`workspace/SPD` フォルダに、サンプルの SPD **サンプル.spd** が入っています。キーボードから入力した整数を、0 が入力されるまで足していき、最後に合計を表示する「電卓プログラム」の SPD です。開くと SPD エディタで表示されるので、SPD の書き方の例として使ってください。
 
 #### SPD エディタの自動更新
 
