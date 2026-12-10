@@ -473,77 +473,7 @@ Get-ExecutionPolicy -List
 　スクリプトのカスタマイズは比較的簡単です。違うバージョンの Python をインストールしたりできます。VS Code の拡張機能や Python のライブラリも追加や削除できます。
 自分で変更する時は、Claude Code などの AI に指示・相談して変更させるといいでしょう。手動での変更は間違いの元です。
 
-#### 異なるバージョンの Python に変更する
-
-　例えば、3.14.0 に変える時は、setup.ps1 ファイルのバージョン番号に関係する部分を変更します。青い背景部分を 3.14.0、または 314 に変更するといいでしょう。https://www.python.org/ftp/python をウェブでのぞいてみると、いろいろなバージョンの詳細がわかります。
-
-　ただ、Python のバージョンが新しすぎると、VS Code やその拡張機能が対応していないこともあるので、新しければいいというものではありません。慎重に決定してください。
-
-![16.png](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/60058/621192a8-a0e0-454d-b8b0-9fbb42907994.png)
-
-#### VS Code の拡張機能
-
-　VS Code 本体は毎月バージョンアップされるので、スクリプトでは最新安定版をダウンロードする設定にしています。変更するのは拡張機能です。config/cleanExtentions.txt に、セットアップする拡張機能のリストがあります。内容は次の通りです。
-
-config/cleanExtentions.txt
-```
-esbenp.prettier-vscode
-github.codespaces
-github.remotehub
-github.vscode-github-actions
-ms-ceintl.vscode-language-pack-ja
-ms-python.debugpy
-ms-python.python
-ms-python.vscode-pylance
-ms-python.vscode-python-envs
-ms-python.black-formatter
-ms-toolsai.jupyter
-ms-toolsai.jupyter-keymap
-ms-toolsai.jupyter-renderers
-ms-toolsai.vscode-jupyter-cell-tags
-ms-toolsai.vscode-jupyter-slideshow
-ms-vscode.remote-repositories
-yzhang.markdown-all-in-one
-octop162.markdown-table-editor
-kawaba.spd-editor
-```
-
-この内容を変更すればセットアップする拡張機能を変更できます。
-拡張機能の名前は、一度手動でセットアップした後、vscode フォルダのある場所で、次のコマンドを実行するとわかります。
-
-```
-.\vscode\bin\code.cmd --list-extensions
-```
-
-これで名前を調べて、cleanExtentions.txt に追加するなどしてください。
-
-#### Python ライブラリの編集
-
-　スクリプトの「3. Pythonライブラリのインストール」以降に、インストールする項目が並んでいます。
-
-```
-# pipのアップグレード
-Write-Host "  pip をアップグレード中..."
-& ".\python\python.exe" -m pip install --upgrade pip
-
-# wheelのインストール
-Write-Host "  wheel をインストール中..."
-& ".\python\python.exe" -m pip install wheel
-
-# コード整形・静的解析ツール
-Write-Host "  [1/17] コード整形・解析ツールをインストール中..."
-& ".\python\python.exe" -m pip install black pylint flake8 autopep8 isort mypy
-
-# ユーティリティ系
-Write-Host "  [2/17] ユーティリティをインストール中..."
-& ".\python\python.exe" -m pip install requests python-dotenv tqdm colorama
-
---- 以下省略 ---
-```
-
-この例にならって、追加したいライブラリを記述してください。
-
-　インストール後の追加などは、VS Code で、［表示］メニューから［ターミナル］を開くと、pip コマンドでライブラリの追加や削除ができます。
+　ライブラリの追加などは、VS Code で、［表示］メニューから［ターミナル］を開くと、pip コマンドでライブラリの追加や削除ができます。
 ただし、**python -m pip ～** のように、python 経由で実行してください。pip は、環境を生成した時の Python のパスを記憶しているので、環境を移動している場合は、pip 単体で起動すると動作しないからです。
 
 次は pip list を実行してみた例です。
